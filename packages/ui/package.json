@@ -1,0 +1,40 @@
+{
+  "name": "@aurora/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "@vue/test-utils": "2.6.0",
+    "jsdom": "31.3.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.4.3"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5.0 <4"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "aurora-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.12.0 <27",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@aurora/shell --filter=@aurora/core",
+    "dev:shell": "turbo run dev --filter=@aurora/shell",
+    "dev:core": "turbo run dev --filter=@aurora/core",
+    "dev:docs": "turbo run dev --filter=@aurora/docs",
+    "dev:server": "cd apps/server && ./mvnw spring-boot:run",
+    "dev:node": "turbo run dev --filter=@aurora/node-server",
+    "build": "turbo run build",
+    "build:server": "cd apps/server && ./mvnw clean package -DskipTests",
+    "build:all": "pnpm build && pnpm build:server",
+    "test": "turbo run test",
+    "test:server": "cd apps/server && ./mvnw test",
+    "test:all": "pnpm test && pnpm test:server",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,mjs,ts,vue,css,html,json,jsonc,yaml,yml,md}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,ts,vue,css,html,json,jsonc,yaml,yml,md}\"",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-vue": "10.13.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "turbo": "2.11.17",
+    "typescript": "6.0.2",
+    "typescript-eslint": "8.76.0",
+    "vue-tsc": "3.4.3"
+  }
+}

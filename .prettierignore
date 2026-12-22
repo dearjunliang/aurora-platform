@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+.turbo
+coverage
+pnpm-lock.yaml
+*.min.js
+**/src/types/auto-imports.d.ts
+**/src/types/components.d.ts
+apps/server/.mvn/wrapper/maven-wrapper.jar

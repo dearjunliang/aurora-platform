@@ -1,0 +1,33 @@
+server {
+    listen 80;
+    server_name aurora.example.com;
+
+    # Core 构建时使用 VITE_CORE_PUBLIC_PATH=/core-assets/
+    # Core dist 发布到 /usr/share/nginx/html/core-assets
+    location /core-assets/ {
+        root /usr/share/nginx/html;
+        try_files $uri $uri/ /core-assets/index.html;
+    }
+
+    # Shell dist 发布到 /usr/share/nginx/html/shell
+    location / {
+        root /usr/share/nginx/html/shell;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/node/ {
+        proxy_pass http://aurora-node-server:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /api/ {
+        proxy_pass http://aurora-server:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # 生产环境按组织要求限制 Actuator / Swagger，并完成 HTTPS 与安全头配置。
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@aurora/docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --host 0.0.0.0 --port 5175",
+    "build": "vitepress build",
+    "preview": "vitepress preview --host 0.0.0.0 --port 4175",
+    "clean": "node -e \"for (const p of ['.vitepress/dist','.vitepress/cache']) require('node:fs').rmSync(p,{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@aurora/ui": "workspace:*",
+    "vitepress": "1.6.4",
+    "vue": "catalog:"
+  }
+}

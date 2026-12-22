@@ -1,0 +1,38 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalEnv": [
+    "NODE_DATA_DRIVER",
+    "NODE_DB_URL",
+    "NODE_DB_AUTO_MIGRATE",
+    "NODE_SERVER_PORT",
+    "AUTH_COOKIE_SECURE",
+    "CORS_ALLOWED_ORIGINS",
+    "LOG_LEVEL",
+    "VITE_CORE_ENTRY",
+    "VITE_API_BASE_URL",
+    "VITE_API_PROXY_TARGET",
+    "VITE_NODE_API_PROXY_TARGET",
+    "VITE_CORE_PUBLIC_PATH"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".vitepress/dist/**"]
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "clean": {
+      "cache": false
+    }
+  }
+}

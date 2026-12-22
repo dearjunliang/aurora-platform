@@ -1,0 +1,35 @@
+:root {
+  --vp-c-brand-1: #315c52;
+  --vp-c-brand-2: #427365;
+  --vp-c-brand-3: #315c52;
+  --vp-c-brand-soft: rgb(49 92 82 / 14%);
+  --au-accent: #315c52;
+  --vp-home-hero-name-color: #315c52;
+  --vp-home-hero-image-background-image: none;
+  --vp-home-hero-image-filter: none;
+}
+
+.VPHero .name,
+.VPHero .text {
+  max-width: 720px;
+  letter-spacing: -0.035em;
+}
+
+.component-demo {
+  margin: 20px 0;
+  padding: 24px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+}
+
+.component-demo .au-page-header {
+  margin-bottom: 0;
+}
+
+.component-demo--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
