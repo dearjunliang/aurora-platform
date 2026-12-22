@@ -1,0 +1,2 @@
+pnpm validate:branch
+pnpm exec lint-staged

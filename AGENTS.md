@@ -33,6 +33,7 @@
 - **主题与滚动**：设计令牌只维护在 `packages/ui/src/theme.css`；Shell 与集成 Core 只滚动 `.workspace__main`，Core 独立模式只滚动 `.core-app__main`。
 - **契约顺序**：修改 API 时按 `packages/shared` 类型 → Node Zod/路由/仓储/测试 → Shell 或 Core API 与页面 → 文档同步。Java DTO 不是当前前端契约来源。
 - **数据库**：Node 只管理 `node_*` 表，Java 只管理 Flyway 的 `users` 等表。已发布迁移只追加，不改历史。
+- **Git 工作流**：`main` 保持可发布；从 `main` 创建 `<type>/<kebab-case>` 分支，提交使用 Conventional Commits（`<type>(<scope>): <subject>`）。Husky、lint-staged 与 commitlint 由 `pnpm install` 自动安装；不要直接在 `main` 提交，完整规范见 `CONTRIBUTING.md` 与 `apps/docs/guide/git-workflow.md`。
 - **数据边界**：演示账号、邮箱是虚构数据；不得把真实个人数据、密钥或原始会话令牌写入源码、日志、测试快照或文档。
 
 ## 常用命令
@@ -46,6 +47,8 @@ pnpm dev:docs
 pnpm format:check
 pnpm lint
 pnpm typecheck
+pnpm verify:quick        # format:check + lint + typecheck
+pnpm validate:branch     # 校验当前分支名
 pnpm test:all            # 前端、Node 单测与 Java 测试
 pnpm build:all
 ```
@@ -54,14 +57,15 @@ pnpm build:all
 
 ## 任务分流
 
-| 任务                               | 必读局部上下文                             | 通常同时修改                                     |
-| ---------------------------------- | ------------------------------------------ | ------------------------------------------------ |
-| Shell 登录、权限、菜单、主题、装载 | `apps/shell/AGENTS.md`                     | 契约在 `packages/shared`，后端在 Node            |
-| Core 业务页面、子应用运行          | `apps/core/AGENTS.md`                      | 新页面需同步 Node 菜单路径与角色权限             |
-| 认证、RBAC、用户、通知 API         | `apps/node-server/AGENTS.md`               | 契约同步 `shared`，页面同步 Shell；Core 不接认证 |
-| 组件或主题令牌                     | `packages/ui` 源码 + `apps/docs/AGENTS.md` | 检查 Shell、Core、Docs 三个消费方                |
-| 文档与示例                         | `apps/docs/AGENTS.md`                      | 先读被描述的源码，禁止只按旧文档改写             |
-| Java 遗留示例                      | `apps/server/AGENTS.md`                    | 不得把前端重新指向 Java，除非用户明确要求        |
+| 任务                               | 必读局部上下文                             | 通常同时修改                                                  |
+| ---------------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
+| Shell 登录、权限、菜单、主题、装载 | `apps/shell/AGENTS.md`                     | 契约在 `packages/shared`，后端在 Node                         |
+| Core 业务页面、子应用运行          | `apps/core/AGENTS.md`                      | 新页面需同步 Node 菜单路径与角色权限                          |
+| 认证、RBAC、用户、通知 API         | `apps/node-server/AGENTS.md`               | 契约同步 `shared`，页面同步 Shell；Core 不接认证              |
+| 组件或主题令牌                     | `packages/ui` 源码 + `apps/docs/AGENTS.md` | 检查 Shell、Core、Docs 三个消费方                             |
+| 文档与示例                         | `apps/docs/AGENTS.md`                      | 先读被描述的源码，禁止只按旧文档改写                          |
+| Git/Husky/提交与 PR 规范           | `CONTRIBUTING.md` + `apps/docs/AGENTS.md`  | `package.json`、`.husky/`、`commitlint.config.mjs`、CI 与文档 |
+| Java 遗留示例                      | `apps/server/AGENTS.md`                    | 不得把前端重新指向 Java，除非用户明确要求                     |
 
 ## 工作与完成标准
 

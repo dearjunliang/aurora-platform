@@ -9,6 +9,7 @@ const guide = [
   { text: '认证与访问控制', link: '/guide/access-control' },
   { text: '界面主题与滚动', link: '/guide/ui-preferences' },
   { text: '开发指南', link: '/guide/development' },
+  { text: 'GitHub Flow 与提交规范', link: '/guide/git-workflow' },
   { text: '部署指南', link: '/guide/deployment' },
   { text: '故障排查', link: '/guide/troubleshooting' },
 ];

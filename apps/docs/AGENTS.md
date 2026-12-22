@@ -10,13 +10,13 @@
 
 ## 关键位置
 
-| 路径                        | 内容                                                          |
-| --------------------------- | ------------------------------------------------------------- |
-| `.vitepress/config.ts`      | 顶部导航、侧栏、搜索、favicon；新增页面要同步登记             |
-| `.vitepress/theme/index.ts` | 注册 `AuroraUi`，继承默认主题                                 |
-| `guide/`                    | 快速开始、Monorepo、微前端、Node、Java 遗留、部署、主题与滚动 |
-| `components/`               | 组件实时示例、Props、Slots、Events                            |
-| `reference/`                | API、目录、版本基线                                           |
+| 路径                        | 内容                                                                       |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `.vitepress/config.ts`      | 顶部导航、侧栏、搜索、favicon；新增页面要同步登记                          |
+| `.vitepress/theme/index.ts` | 注册 `AuroraUi`，继承默认主题                                              |
+| `guide/`                    | 快速开始、GitHub Flow、Monorepo、微前端、Node、Java 遗留、部署、主题与滚动 |
+| `components/`               | 组件实时示例、Props、Slots、Events                                         |
+| `reference/`                | API、目录、版本基线                                                        |
 
 ## 写作约束
 
@@ -32,6 +32,7 @@
 - 改 Node API 文档：先读 `apps/node-server/src/routes`、`AGENTS.md` 与 `tests/`，再改 `guide/node-server.md`、`reference/api.md`。
 - 改微前端/主题文档：先读 Shell/Core 对应实现与 `guide/ui-preferences.md`。
 - 改版本表：核对 `pnpm-lock.yaml` / 官方 registry，不凭印象填写版本。
+- 改 Git/Husky/提交规范：先核对 `package.json`、`.husky/`、`commitlint.config.mjs`、`lint-staged.config.mjs`、`scripts/validate-branch-name.mjs` 与 `.github/workflows/ci.yml`，再同步 `guide/git-workflow.md` 和 `CONTRIBUTING.md`。
 - 新增文档页：在 `guide/`、`components/` 或 `reference/` 落盘，并在 `.vitepress/config.ts` 对应侧栏加入口。
 
 ## 验证

@@ -11,6 +11,7 @@
 - **真实业务闭环**：用户分页、搜索、新增、角色分配、启停用、逻辑删除，以及角色权限/菜单管理与导航动态渲染，覆盖前端表单到 MySQL 落库。
 - **服务端工程化**：Node 提供 scrypt 密码哈希、HttpOnly 会话、Zod 校验、Drizzle MySQL 持久化、结构化日志与统一 traceId；Java 保留独立示例，不被前端调用。
 - **共享组件文档**：4 个基础组件提供在线示例、Props / Slots / Events 表和测试。
+- **GitHub Flow 与提交门禁**：短生命周期分支、Conventional Commits、Husky + lint-staged + commitlint、PR 模板与 CI 校验。
 - **统一质量命令**：构建、类型检查、ESLint、Prettier、前后端测试都有固定入口。
 
 ## 目录
@@ -93,21 +94,24 @@ pnpm test:all         # 全部测试
 pnpm typecheck        # Vue / TypeScript 类型检查
 pnpm lint             # ESLint
 pnpm format:check     # Prettier 校验
+pnpm validate:branch  # 校验 GitHub Flow 分支名
+pnpm verify:quick     # format:check + lint + typecheck
 ```
 
 ## 关键入口
 
-| 主题                                  | 文档                                                |
-| ------------------------------------- | --------------------------------------------------- |
-| 安装、启动与第一个请求                | [快速开始](apps/docs/guide/getting-started.md)      |
-| workspace 与 Turbo 依赖规则           | [Monorepo 设计](apps/docs/guide/monorepo.md)        |
-| Qiankun 生命周期、路由、通信与沙箱    | [微前端设计](apps/docs/guide/micro-frontend.md)     |
-| 分层、MyBatis-Plus、迁移与异常处理    | [Java 遗留示例](apps/docs/guide/backend.md)         |
-| 认证与访问控制、菜单/角色与按钮权限   | [认证与访问控制](apps/docs/guide/access-control.md) |
-| Node、Express、RBAC 与通知 API        | [Node 服务](apps/docs/guide/node-server.md)         |
-| 新增应用、组件、页面和 API 的固定步骤 | [开发指南](apps/docs/guide/development.md)          |
-| 构建、Nginx、环境变量与发布检查       | [部署指南](apps/docs/guide/deployment.md)           |
-| 组件在线文档                          | [组件总览](apps/docs/components/index.md)           |
+| 主题                                  | 文档                                                      |
+| ------------------------------------- | --------------------------------------------------------- |
+| 安装、启动与第一个请求                | [快速开始](apps/docs/guide/getting-started.md)            |
+| workspace 与 Turbo 依赖规则           | [Monorepo 设计](apps/docs/guide/monorepo.md)              |
+| Qiankun 生命周期、路由、通信与沙箱    | [微前端设计](apps/docs/guide/micro-frontend.md)           |
+| 分层、MyBatis-Plus、迁移与异常处理    | [Java 遗留示例](apps/docs/guide/backend.md)               |
+| 认证与访问控制、菜单/角色与按钮权限   | [认证与访问控制](apps/docs/guide/access-control.md)       |
+| Node、Express、RBAC 与通知 API        | [Node 服务](apps/docs/guide/node-server.md)               |
+| 新增应用、组件、页面和 API 的固定步骤 | [开发指南](apps/docs/guide/development.md)                |
+| 分支命名、提交规范、Husky 与 PR 流程  | [GitHub Flow 与提交规范](apps/docs/guide/git-workflow.md) |
+| 构建、Nginx、环境变量与发布检查       | [部署指南](apps/docs/guide/deployment.md)                 |
+| 组件在线文档                          | [组件总览](apps/docs/components/index.md)                 |
 
 ## 示例边界
 

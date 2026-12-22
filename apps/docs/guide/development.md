@@ -63,10 +63,11 @@ Shell 不需要逐页登记业务子页面，但 `/core/*` 的访问前提是当
 
 ## 提交前检查
 
+遵循 [GitHub Flow 与提交规范](git-workflow.md)：先创建 `<type>/<kebab-case>` 分支，提交信息使用 Conventional Commits，PR 使用仓库模板。
+
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
+pnpm validate:branch
+pnpm verify:quick     # format:check + lint + typecheck
 pnpm test:all
 pnpm build:all
 ```

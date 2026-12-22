@@ -1,6 +1,6 @@
 # 版本基线
 
-以下版本于 **2026-12-19** 通过 npm registry / Maven Central 的 stable 元数据核验。项目使用精确版本与 lockfile，避免安装时无提示漂移。
+以下版本于 **2026-12-19** 通过 npm registry / Maven Central 的 stable 元数据核验；Husky、lint-staged 与 commitlint 在 **2026-12-22** 补充核验。项目使用精确版本与 lockfile，避免安装时无提示漂移。
 
 ## 前端与工程
 
@@ -18,6 +18,9 @@
 | TypeScript   | 6.0.2   | 最新稳定 6.x；兼容当前 Vue/Volar 与 typescript-eslint 支持范围 |
 | Vitest       | 5.1.2   | 单元测试                                                       |
 | VitePress    | 1.6.4   | 采用稳定版而非预发布主线                                       |
+| Husky        | 9.1.7   | Git hooks 管理器；`pnpm install` 触发 `prepare` 安装           |
+| lint-staged  | 17.7.1  | 对暂存文件执行 ESLint / Prettier 快速检查                      |
+| commitlint   | 21.3.0  | Conventional Commits 校验（cli + config-conventional）         |
 
 ## 服务端与数据
 
